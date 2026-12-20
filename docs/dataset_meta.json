@@ -1,0 +1,14 @@
+{
+  "source": "https://huggingface.co/datasets/Supabase/wikipedia-en-embeddings/resolve/main/wiki_minilm.ndjson.gz",
+  "total_rows": 224482,
+  "corpus_rows": 100000,
+  "query_rows": 1000,
+  "dim": 384,
+  "seed": 42,
+  "sampling": "random permutation (numpy default_rng), corpus and queries disjoint",
+  "length_q1": 295.0,
+  "length_q2": 686.0,
+  "mean_norm": 1.0,
+  "min_norm": 0.9999998211860657,
+  "max_norm": 1.0000001192092896
+}

@@ -6,9 +6,9 @@
 - Jumlah tersedia: 224.482 vektor; dipakai untuk benchmark: 100.000
 - Lisensi: MIT (embedding); lisensi Wikipedia dan syarat OpenAI berlaku untuk teks/embedding terkait
 - Catatan integritas: embedding dibuat pihak ketiga, bukan oleh kelompok
-- Status: menunggu konfirmasi dosen bahwa dataset publik diperbolehkan
-- Dimensi embedding: (isi setelah skrip pengecekan)
-- Kolom data: (isi setelah skrip pengecekan)
+- Status: diputuskan kelompok; dataset publik disitir transparan di laporan
+- Dimensi embedding: 384
+- Kolom data: id, body, all-MiniLM-L6-v2
 
 ## Lingkungan
 - Redis 8.2.5, Couchbase Server Enterprise 8.0.0 (Docker)
