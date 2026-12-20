@@ -1,0 +1,35 @@
+name: bdl-nosql
+
+services:
+  redis:
+    image: redis:8.2.5
+    container_name: bdl-redis
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    cpus: 2
+    mem_limit: 3g
+    memswap_limit: 3g
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  couchbase:
+    image: couchbase/server:enterprise-8.0.0
+    container_name: bdl-couchbase
+    ports:
+      - "8091-8096:8091-8096"
+      - "11210:11210"
+    volumes:
+      - couchbase_data:/opt/couchbase/var
+    cpus: 2
+    mem_limit: 3g
+    memswap_limit: 3g
+
+volumes:
+  redis_data:
+  couchbase_data:
