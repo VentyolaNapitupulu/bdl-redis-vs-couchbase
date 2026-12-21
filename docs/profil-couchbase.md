@@ -1,7 +1,7 @@
 # Profil Teknis: Couchbase Server Enterprise 8.0.0 (Dimensi 1–7)
 
 - **Mata Kuliah:** 12S3102 Basis Data Lanjut — S1 Sistem Informasi, FITE, Institut Teknologi Del (2026)
-- **Kelompok 9:** Nikah Suchia Panjaitan (12S24041) & Ventyola Rohani Napitupulu (12S24042)
+- **Kelompok 9:** Nikah Suchia Panjaitan (12S24041) & Ventyola Rohati Napitupulu (12S24042)
 - **Dosen Pengampu:** Humasak Tommy Argo Simanjuntak, ST, M.ISD
 - **Lingkungan Pengujian:** Python 3.13.5, `redis-py` 8.2.1, `couchbase` SDK 4.7.1
 

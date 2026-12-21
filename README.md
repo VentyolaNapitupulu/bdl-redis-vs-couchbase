@@ -7,7 +7,7 @@ Repositori eksperimen dan dokumentasi **Kelompok 9** untuk mata kuliah **12S3102
 | Peran | Nama | NIM / Akun GitHub |
 |---|---|---|
 | Anggota 1 | Nikah Suchia Panjaitan | 12S24041 (`@NikahPanjaitan`) |
-| Anggota 2 | Ventyola Rohani Napitupulu | 12S24042 (`@VentyolaNapitupulu`) |
+| Anggota 2 | Ventyola Rohati Napitupulu | 12S24042 (`@VentyolaNapitupulu`) |
 | Dosen Pengampu | Humasak Tommy Argo Simanjuntak, ST, M.ISD | — |
 
 ## Struktur Repositori
