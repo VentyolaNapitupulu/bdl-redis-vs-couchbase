@@ -1,3 +1,9 @@
+@"
 .venv/
 data/
 __pycache__/
+.env
+cadangan/
+results/*smoke*
+results/raw/*smoke*
+"@ | Set-Content .gitignore -Encoding utf8
