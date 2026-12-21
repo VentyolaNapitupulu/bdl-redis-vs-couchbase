@@ -1,0 +1,119 @@
+{
+  "database": "couchbase",
+  "run": 2,
+  "n": 100000,
+  "couchbase_version": "8.0.0-3777-enterprise",
+  "vector_index": {
+    "type": "Hyperscale (GSI)",
+    "dimension": 384,
+    "similarity": "COSINE",
+    "description": "IVF,SQ8"
+  },
+  "memory_before_load": {
+    "docker_mem_usage": "1.239GiB / 3GiB"
+  },
+  "bulk_insert_s": 96.39333920000354,
+  "index_build_s": 98.92418780000298,
+  "bulk_insert_plus_index_s": 195.31752700000652,
+  "insert_docs_per_s": 511.9868223602722,
+  "memory_after_load": {
+    "docker_mem_usage": "2.046GiB / 3GiB",
+    "bucket_mem_used": 805197992,
+    "bucket_data_used": 803373408,
+    "bucket_disk_used": 803373438,
+    "bucket_item_count": 100000,
+    "data_dir_bytes": 2239146392,
+    "kv_dir_bytes": 803373652,
+    "index_dir_bytes": 1435772708,
+    "index_stats": {
+      "indexer_memory_quota": 536870912,
+      "indexer_memory_total_storage": 182333136,
+      "indexer_memory_used": 367608824,
+      "idx_bucket_memory_used": 11741662,
+      "idx_bucket_data_size": 8841602,
+      "idx_bucket_disk_size": 3018752,
+      "idx_bucket_items_count": 100000,
+      "idx_bucket_avg_item_size": 59,
+      "idx_len_memory_used": 10151812,
+      "idx_len_data_size": 7254513,
+      "idx_len_disk_size": 2646016,
+      "idx_len_items_count": 100000,
+      "idx_len_avg_item_size": 43,
+      "idx_vec_memory_used": 100937332,
+      "idx_vec_data_size": 261040624,
+      "idx_vec_disk_size": 247833090,
+      "idx_vec_items_count": 100000,
+      "idx_vec_avg_item_size": 2026
+    }
+  },
+  "read_by_key": {
+    "count": 10000,
+    "mean_ms": 1.7494929799846433,
+    "p50_ms": 1.6812999965623021,
+    "p95_ms": 2.3058050002873642,
+    "p99_ms": 2.79792500055919,
+    "throughput_ops": 571.2784198729952
+  },
+  "filter": {
+    "count": 200,
+    "mean_ms": 13.702039000054356,
+    "p50_ms": 13.077349998638965,
+    "p95_ms": 17.65851999552978,
+    "p99_ms": 21.57486799507751,
+    "throughput_ops": 72.97581774783542
+  },
+  "aggregate": {
+    "count": 100,
+    "mean_ms": 70.42411000016727,
+    "p50_ms": 69.95169999936479,
+    "p95_ms": 86.08400000339316,
+    "p99_ms": 98.435101003197,
+    "throughput_ops": 14.199464708589332
+  },
+  "knn": {
+    "nprobes_1": {
+      "count": 1000,
+      "mean_ms": 11.869219300009718,
+      "p50_ms": 9.378100003232248,
+      "p95_ms": 30.045814996992686,
+      "p99_ms": 35.98861500315251,
+      "throughput_ops": 84.18788668654028,
+      "recall_at_10": 0.6241
+    },
+    "nprobes_5": {
+      "count": 1000,
+      "mean_ms": 12.107795000032638,
+      "p50_ms": 10.978600002999883,
+      "p95_ms": 16.790009997930596,
+      "p99_ms": 38.12692699946638,
+      "throughput_ops": 82.53352228995182,
+      "recall_at_10": 0.8817
+    },
+    "nprobes_20": {
+      "count": 1000,
+      "mean_ms": 18.664076799992472,
+      "p50_ms": 18.479449998267228,
+      "p95_ms": 22.922644998834585,
+      "p99_ms": 26.40841799882764,
+      "throughput_ops": 53.55605540136404,
+      "recall_at_10": 0.9611000000000002
+    },
+    "nprobes_50": {
+      "count": 1000,
+      "mean_ms": 35.35174720000214,
+      "p50_ms": 33.518300002469914,
+      "p95_ms": 47.28370999582694,
+      "p99_ms": 65.90835500508547,
+      "throughput_ops": 28.28062728445028,
+      "recall_at_10": 0.9767
+    }
+  },
+  "update": {
+    "count": 5000,
+    "mean_ms": 2.5221512000483925,
+    "p50_ms": 2.2659999958705157,
+    "p95_ms": 3.7181299936491996,
+    "p99_ms": 6.830100999359357,
+    "throughput_ops": 396.2028112743829
+  }
+}
