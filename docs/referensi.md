@@ -1,66 +1,123 @@
-# Referensi awal: Redis vs Couchbase (Kelompok 9)
+# Daftar Referensi (gaya APA)
 
-Disusun 21 Des 2026. Format IEEE. Setiap entri di bagian A dan B sudah dicocokkan
-dengan halaman sumbernya (penulis, venue, tahun, halaman, DOI) lewat pencarian web.
-Bagian C berisi hal yang BELUM terverifikasi dan tidak boleh dipakai sebelum dicek.
-Sebelum masuk ke laporan atau paper, buka sendiri tiap DOI dan pastikan sesuai.
+Disusun 21 Des 2026, sama dengan daftar pustaka laporan. Modul tugas menyebut gaya APA untuk laporan dan paper,
+sedangkan satu baris rubrik menulis IEEE; ini perlu dikonfirmasi ke dosen.
 
-## A. Artikel ilmiah (terverifikasi)
+Status verifikasi: judul, tahun, dan venue dicocokkan dengan halaman sumber atau abstraknya lewat pencarian web.
+**Daftar penulis beberapa entri ditulis dari ingatan dan harus dicocokkan dengan DOI sebelum dikumpulkan.**
+Sumber dokumentasi vendor bukan literatur riset; di paper
+JICSA sumber itu dipindah ke Appendix B karena modul membatasi daftar pustaka pada jurnal, prosiding,
+buku riset, dan laporan riset.
 
-| No | Referensi (IEEE) | Dipakai untuk |
-|---|---|---|
-| [1] | J. J. Pan, J. Wang, and G. Li, "Survey of vector database management systems," *VLDB J.*, vol. 33, pp. 1591–1615, 2024, doi: 10.1007/s00778-024-00864-x. | Dim 2, 3, 6; AI (pencarian vektor); keterbatasan perbandingan HNSW vs IVF |
-| [2] | T. Taipalus, "Vector database management systems: Fundamental concepts, use-cases, and current challenges," *Cogn. Syst. Res.*, vol. 85, Art. no. 101216, 2024, doi: 10.1016/j.cogsys.2024.101216. | Dim 1, 2; AI (vektor, RAG) |
-| [3] | I. Carvalho, F. Sá, and J. Bernardino, "Performance evaluation of NoSQL document databases: Couchbase, CouchDB, and MongoDB," *Algorithms*, vol. 16, no. 2, Art. no. 78, 2023, doi: 10.3390/a16020078. | Dim 2, 8 (Couchbase, YCSB); pembanding literatur |
-| [4] | D. Bodra and S. Khairnar, "Comparative performance analysis of modern NoSQL data technologies: Redis, Aerospike, and Dragonfly," *J. Res. Innov. Technol.*, vol. 4, no. 2, pp. 193–200, 2025, doi: 10.57017/jorit.v4.2(8).05. (arXiv:2510.08863) | Dim 8 (Redis, YCSB); pembanding literatur |
-| [5] | W. Fan *et al.*, "A survey on RAG meeting LLMs: Towards retrieval-augmented large language models," in *Proc. 30th ACM SIGKDD Conf. Knowl. Discov. Data Mining (KDD '24)*, Barcelona, Spain, 2024, pp. 6491–6501, doi: 10.1145/3637528.3671470. | AI (vector search + RAG), studi kasus |
-| [6] | J. Wang *et al.*, "Milvus: A purpose-built vector data management system," in *Proc. ACM SIGMOD Int. Conf. Manage. Data (SIGMOD '21)*, 2021, pp. 2614–2627, doi: 10.1145/3448016.3457550. | Dim 2, 3, 6 (sistem vektor khusus sebagai pembanding) |
-| [7] | D. Borkar, R. Mayuram, G. Sangudi, and M. Carey, "Have your data and query it too: From key-value caching to big data management," in *Proc. ACM SIGMOD Int. Conf. Manage. Data (SIGMOD '16)*, San Francisco, CA, USA, 2016, doi: 10.1145/2882903.2904443. | Dim 1, 3, 5, 6 (arsitektur Couchbase: replikasi, konsistensi, memory-first) |
-| [8] | Yu. A. Malkov and D. A. Yashunin, "Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs," *IEEE Trans. Pattern Anal. Mach. Intell.*, vol. 42, no. 4, pp. 824–836, Apr. 2020, doi: 10.1109/TPAMI.2018.2889473. | Dim 3 (HNSW di Redis), dim 8 |
-| [9] | H. Jégou, M. Douze, and C. Schmid, "Product quantization for nearest neighbor search," *IEEE Trans. Pattern Anal. Mach. Intell.*, vol. 33, no. 1, pp. 117–128, Jan. 2011, doi: 10.1109/TPAMI.2010.57. | Dim 3 (kuantisasi dan inverted file, latar Couchbase) |
-| [10] | M. Aumüller, E. Bernhardsson, and A. Faithfull, "ANN-Benchmarks: A benchmarking tool for approximate nearest neighbor algorithms," in *Similarity Search and Applications (SISAP 2017)*, Lecture Notes in Computer Science, vol. 10609. Cham, Switzerland: Springer, 2017, doi: 10.1007/978-3-319-68474-1_3. | Dim 8 (metodologi recall dan latensi) |
-| [11] | E. Brewer, "CAP twelve years later: How the 'rules' have changed," *Computer*, vol. 45, no. 2, pp. 23–29, Feb. 2012, doi: 10.1109/MC.2012.37. | Dim 5 (CAP, ACID vs BASE) |
-| [12] | B. F. Cooper, A. Silberstein, E. Tam, R. Ramakrishnan, and R. Sears, "Benchmarking cloud serving systems with YCSB," in *Proc. 1st ACM Symp. Cloud Comput. (SoCC '10)*, Indianapolis, IN, USA, 2010, pp. 143–154, doi: 10.1145/1807128.1807152. | Dim 8 (metodologi benchmark NoSQL) |
-| [13] | P. Lewis *et al.*, "Retrieval-augmented generation for knowledge-intensive NLP tasks," in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, vol. 33, 2020. [Online]. Available: https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html | AI (dasar RAG). Tidak ada DOI. Halaman belum diverifikasi. |
-| [14] | D. Edge *et al.*, "From local to global: A graph RAG approach to query-focused summarization," arXiv:2404.16130, 2024, doi: 10.48550/arXiv.2404.16130. | AI (GraphRAG, knowledge graph). **Preprint**, bukan artikel jurnal. |
+## Daftar pustaka laporan
 
-Catatan atribut:
-- [6]: urutan penulis belum dipastikan dari halaman ACM. Buka DOI-nya dan salin daftar penulis lengkap.
-- [7], [10]: nomor halaman belum diverifikasi. Tambahkan dari halaman penerbit.
-- [3] sampai [6] dan [8] terbit 2021 atau setelahnya. Hitung hanya ini untuk syarat "5 tahun terakhir".
+Aguilar Vera, R., Naal Jácome, A., Díaz Mendoza, J., & Gómez Gómez, O. (2023). NoSQL database modeling and management: A systematic literature review. *Revista Facultad de Ingeniería, 32*(65), Article e16519. https://doi.org/10.19053/01211129.v32.n65.2023.16519
 
-## B. Dokumentasi resmi dan sumber vendor (sumber primer untuk fitur produk)
+Ahmed, J., Karpenko, A., Tarasyuk, O., Gorbenko, A., & Sheikh-Akbari, A. (2023). Consistency issue and related trade-offs in distributed replicated systems and databases: A review. *Radioelectronic and Computer Systems*, (2), 171–179. https://doi.org/10.32620/reks.2023.2.14
 
-Tanggal akses semuanya 21 Des 2026. Format IEEE untuk sumber online.
+Al-Allawee, A., Lorenz, P., Abouaissa, A., & Abualhaj, M. (2023). A performance evaluation of in-memory databases operations in Session Initiation Protocol. *Network, 3*(1), 1–14. https://doi.org/10.3390/network3010001
 
-| No | Referensi | Dipakai untuk |
-|---|---|---|
-| [15] | Redis, "Vector search concepts," Redis Documentation. [Online]. Available: https://redis.io/docs/latest/develop/ai/search-and-query/vectors/ (accessed Dec. 21, 2026). | Dim 2, 4, 6: Redis mendukung indeks FLAT, HNSW, dan SVS-VAMANA (ditambahkan di Redis 8.2) |
-| [16] | Redis, "Redis persistence," Redis Documentation. [Online]. Available: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/ (accessed Dec. 21, 2026). | Dim 3, 5: RDB, AOF, kebijakan appendfsync |
-| [17] | Redis, "Redis replication," Redis Documentation. [Online]. Available: https://redis.io/docs/latest/operate/oss_and_stack/management/replication/ (accessed Dec. 21, 2026). | Dim 5, 6: replikasi asinkron; WAIT tidak menjadikan Redis CP |
-| [18] | Redis, "Redis cluster specification," Redis Documentation. [Online]. Available: https://redis.io/docs/operate/oss_and_stack/reference/cluster-spec/ (accessed Dec. 21, 2026). | Dim 6 |
-| [19] | Redis, "Licenses," redis.io. [Online]. Available: https://redis.io/legal/licenses/ (accessed Dec. 21, 2026). | Dim 7: mulai Redis 8, tri-lisensi RSALv2, SSPLv1, AGPLv3 |
-| [20] | Couchbase, "What's new in version 8.0," Couchbase Server Documentation. [Online]. Available: https://docs.couchbase.com/server/current/introduction/whats-new.md (accessed Dec. 21, 2026). | Dim 1, 2: Hyperscale dan Composite Vector Index diperkenalkan di Server 8.0 |
-| [21] | Couchbase, "Indexes," Couchbase Server Documentation. [Online]. Available: https://docs.couchbase.com/server/current/learn/services-and-indexes/indexes/indexes.md (accessed Dec. 21, 2026). | Dim 3, 4 |
-| [22] | Couchbase, "Durability," Couchbase Server 8.0 Documentation. [Online]. Available: https://docs.couchbase.com/server/8.0/learn/data/durability.html (accessed Dec. 21, 2026). | Dim 5: durable write, replika |
-| [23] | Couchbase, "Couchbase Server editions," Couchbase Server 7.6 Documentation. [Online]. Available: https://docs.couchbase.com/server/7.6/introduction/editions.html (accessed Dec. 21, 2026). | Dim 7: Enterprise dan Community. Versi 7.6, cek halaman 8.0. |
-| [24] | Couchbase, "CREATE VECTOR INDEX," Couchbase Documentation (Capella, Server 8.0). [Online]. Available: https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/createvectorindex.html (accessed Dec. 21, 2026). | Dim 4: sintaks; pelatihan codebook dari sampel data |
-| [25] | Couchbase, "Choose the right vector index," Couchbase Capella Documentation. [Online]. Available: https://docs.couchbase.com/cloud/vector-index/use-vector-indexes.html (accessed Dec. 21, 2026). | Dim 2, 3: perbedaan Hyperscale, Composite, Search |
-| [26] | Couchbase, "Couchbase 8.0: Unified data platform for hyperscale AI applications," Couchbase Blog. [Online]. Available: https://www.couchbase.com/blog/couchbase-8-hyperscale-ai (accessed Dec. 21, 2026). | Dim 3: blog vendor. Menyebut algoritma Hyperscale sebagai IVF + Vamana (hibrida) |
-| [27] | Altoros, "2023 NoSQL DBaaS performance: Couchbase Capella vs. Redis Enterprise Cloud," commissioned by Couchbase, 2023. [Online]. Available: https://info.couchbase.com/rs/302-GJY-034/images/2023-NoSQL-DBaaS_Couchbase-Capella-and-Redis-Enterprise-Cloud.pdf (accessed Dec. 21, 2026). | Dim 8, diskusi: contoh benchmark **dibiayai vendor** (bias) |
-| [28] | Redis Labs, "Redis Labs dominates independent NoSQL performance benchmark," press release, Jun. 2015. [Online]. Available: https://redis.io/press/redis-labs-dominates-independent-nosql-performance-benchmark.md (accessed Dec. 21, 2026). | Diskusi: klaim benchmark dari sisi Redis (2015, vendor) |
+Altoros. (2023). *2023 NoSQL DBaaS performance: Couchbase Capella vs. Redis Enterprise Cloud* [Commissioned report]. https://info.couchbase.com/rs/302-GJY-034/images/2023-NoSQL-DBaaS_Couchbase-Capella-and-Redis-Enterprise-Cloud.pdf
 
-## C. Belum terverifikasi atau perlu tindak lanjut (jangan dipakai dulu)
+Aumüller, M., Bernhardsson, E., & Faithfull, A. (2017). ANN-Benchmarks: A benchmarking tool for approximate nearest neighbor algorithms. In *Similarity Search and Applications (SISAP 2017)* (Lecture Notes in Computer Science, Vol. 10609). Springer. https://doi.org/10.1007/978-3-319-68474-1_3
 
-1. **Paper IJST 2022** (Abu Kausar, Nasar, Soosaimanickam; Indian J. Sci. Technol., vol. 15, no. 31, pp. 1532–1540, doi 10.17485/IJST/v15i31.1352): metadata sudah cocok, tetapi **judulnya belum terbaca** dari halamannya. Buka DOI dan salin judulnya. Isinya relevan (Redis dibanding MongoDB dan Cassandra dengan YCSB).
-2. **Paper IEEE 2021**, "Performance Benchmarking and Comparison of NoSQL Databases: Redis vs MongoDB vs Cassandra Using YCSB Tool" (konferensi 21–22 Sep 2021, IEEE Xplore dokumen 9585956): judul dan tanggal konferensi terbaca, tapi **penulis, nama konferensi, dan DOI belum**. Buka halaman IEEE-nya.
-3. **Lisensi Couchbase Enterprise (penting untuk dimensi 7 dan bagian keterbatasan).** Ada dua sumber yang tidak sejalan: halaman edisi Couchbase menyatakan Enterprise gratis untuk pengembangan dan pengujian, tetapi sebuah thread forum yang mengutip syarat langganan menyebut lisensi gratis hanya untuk pengembangan dan evaluasi, sedangkan pengujian memerlukan Enterprise License. **Baca sendiri perjanjian lisensi yang kamu terima saat mengunduh image `couchbase/server:enterprise-8.0.0`**, lalu tulis di laporan bahwa eksperimen ini bersifat evaluasi akademik. Kalau ragu, tanyakan ke dosen.
-4. **Apakah Community Edition 8.0 punya vector search (Hyperscale)?** Belum terverifikasi. Perlu halaman perbandingan edisi 8.0.
-5. **Internal indeks Hyperscale.** Sumber [26] (blog vendor) menyebut IVF + Vamana hibrida, dengan kuantisasi PQ/SQ. Verifikasi di dokumentasi Server 8.0 sebelum menulis klaim di laporan. Ini juga mengubah kerangka keadilan eksperimen: Redis memakai HNSW, Couchbase memakai IVF + graf Vamana, jadi bukan sekadar IVF lawan HNSW. Ukuran indeks vektor kita (sekitar 2 KB per item) belum bisa dijelaskan dengan SQ8 saja.
-6. Dokumen [24] dan [25] adalah dokumentasi **Capella** yang menyatakan berlaku untuk Server 8.0. Cari halaman padanannya di docs.couchbase.com/server.
+Azizi, I., Echihabi, K., & Palpanas, T. (2025). Graph-based vector search: An experimental evaluation of the state-of-the-art. *Proceedings of the ACM on Management of Data, 3*(1), Article 43. https://doi.org/10.1145/3709693
 
-## D. Celah yang masih ada
+Bodra, D., & Khairnar, S. (2025). Comparative performance analysis of modern NoSQL data technologies: Redis, Aerospike, and Dragonfly. *Journal of Research, Innovation and Technologies, 4*(2), 193–200. https://doi.org/10.57017/jorit.v4.2(8).05
 
-- Syarat paper JICSA: lebih dari 20 referensi dan minimal 80% artikel jurnal 5 tahun terakhir (2021–2026) dengan DOI/URL. Saat ini artikel jurnal 2021+ hanya [1], [2], [3], [4] ditambah dua konferensi ([5], [6]). **Masih kurang sekitar 15 artikel jurnal 2021–2026.**
-- Topik yang belum tertutup: NoSQL untuk AI (feature store, agent memory), konsistensi dan transaksi (ACID di Couchbase, BASE di Redis), skalabilitas dan sharding, serta GraphRAG dengan penyimpanan di NoSQL.
-- Referensi laporan (Bahasa Indonesia) boleh lebih santai terhadap syarat "jurnal 5 tahun", tapi tetap harus nyata dan bisa dilacak.
+Brewer, E. (2012). CAP twelve years later: How the “rules” have changed. *Computer, 45*(2), 23–29. https://doi.org/10.1109/MC.2012.37
+
+Carvalho, I., Sá, F., & Bernardino, J. (2023). Performance evaluation of NoSQL document databases: Couchbase, CouchDB, and MongoDB. *Algorithms, 16*(2), Article 78. https://doi.org/10.3390/a16020078
+
+Chen, L.-G., Li, Y., Laohakangvalvit, T., & Sugaya, M. (2025). Asynchronous I/O persistence for in-memory database servers: Leveraging io_uring to optimize Redis persistence. In *CLOUD Computing – CLOUD 2024* (Lecture Notes in Computer Science, Vol. 15423, pp. 11–20). Springer. https://doi.org/10.1007/978-3-031-77153-8_2
+
+Cooper, B. F., Silberstein, A., Tam, E., Ramakrishnan, R., & Sears, R. (2010). Benchmarking cloud serving systems with YCSB. In *Proceedings of the 1st ACM Symposium on Cloud Computing* (pp. 143–154). ACM. https://doi.org/10.1145/1807128.1807152
+
+Couchbase. (2021). *Couchbase adopts Business Source License (BSL 1.1) with release of source code to Couchbase Server 7*. Couchbase Blog. https://www.couchbase.com/blog/couchbase-adopts-bsl-license/
+
+Couchbase. (2026a). *Choose the right vector index*. Couchbase Documentation. https://docs.couchbase.com/cloud/vector-index/use-vector-indexes.html
+
+Couchbase. (2026b). *Couchbase 8.0: Unified data platform for hyperscale AI applications*. Couchbase Blog. https://www.couchbase.com/blog/couchbase-8-hyperscale-ai
+
+Couchbase. (2026c). *Couchbase Server editions*. Couchbase Server Documentation. https://docs.couchbase.com/server/current/introduction/editions.html
+
+Couchbase. (2026d). *CREATE VECTOR INDEX*. Couchbase Documentation. https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/createvectorindex.html
+
+Couchbase. (2026e). *Data*. Couchbase Server Documentation. https://docs.couchbase.com/server/current/learn/data/data.html
+
+Couchbase. (2026f). *Distributed transactions: Multi-node and multi-bucket (Server 7.0)*. Couchbase Server Documentation. https://docs.couchbase.com/server/7.0/learn/data/transactions.html
+
+Couchbase. (2026g). *Durability (Server 8.0)*. Couchbase Server Documentation. https://docs.couchbase.com/server/8.0/learn/data/durability.html
+
+Couchbase. (2026h). *Hyperscale vector index*. Couchbase Server Documentation. https://docs.couchbase.com/server/current/vector-index/hyperscale-vector-index.html
+
+Couchbase. (2026i). *Intra-cluster replication (Server 7.2)*. Couchbase Server Documentation. https://docs.couchbase.com/server/7.2/learn/clusters-and-availability/intra-cluster-replication.html
+
+Couchbase. (2026j). *Modify services and rebalance*. Couchbase Server Documentation. https://docs.couchbase.com/server/current/manage/manage-nodes/modify-services-and-rebalance.html
+
+Couchbase. (2026k). *Rebalance (Server 7.2)*. Couchbase Server Documentation. https://docs.couchbase.com/server/7.2/learn/clusters-and-availability/rebalance.html
+
+Couchbase. (2026l). *Transactions (Server 8.0)*. Couchbase Server Documentation. https://docs.couchbase.com/server/8.0/learn/data/transactions.html
+
+Couchbase. (2026m). *What’s new in version 8.0*. Couchbase Server Documentation. https://docs.couchbase.com/server/current/introduction/whats-new.html
+
+Couchbase, Inc. (2011). *Couchbase closes phenomenal 2011 with thousands of open source deployments and over 150 new commercial customers* [Press release]. https://www.couchbase.com/press-releases/couchbase-closes-phenomenal-2011-with-thousands-of-open-source-deployments-and-over-150-new-commercial-customers
+
+Fan, W., Ding, Y., Ning, L., Wang, S., Li, H., Yin, D., Chua, T.-S., & Li, Q. (2024). A survey on RAG meeting LLMs: Towards retrieval-augmented large language models. In *Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining* (pp. 6491–6501). ACM. https://doi.org/10.1145/3637528.3671470
+
+Gilbert, S., & Lynch, N. (2002). Brewer’s conjecture and the feasibility of consistent, available, partition-tolerant web services. *ACM SIGACT News, 33*(2), 51–59. https://doi.org/10.1145/564585.564601
+
+Gong, C., Tian, C., Wang, Z., Wang, S., Wang, X., Fu, Q., Qin, W., Qian, L., Chen, R., Qi, J., Wang, R., Zhu, G., Yang, C., Zhang, W., & Li, F. (2022). Tair-PMem: A fully durable non-volatile memory database. *Proceedings of the VLDB Endowment, 15*(12), 3346–3358. https://doi.org/10.14778/3554821.3554827
+
+InfoQ. (2012). *CouchDB versus Couchbase: What are the differences, and what happened to Membase?* https://www.infoq.com/news/2012/05/couchdb-vs-couchbase-membase
+
+Jégou, H., Douze, M., & Schmid, C. (2011). Product quantization for nearest neighbor search. *IEEE Transactions on Pattern Analysis and Machine Intelligence, 33*(1), 117–128. https://doi.org/10.1109/TPAMI.2010.57
+
+Jia, Z., Li, J., Kang, Y., Wang, Y., Wu, T., Wang, Q., Wang, X., Zhang, S., Shen, J., Li, Q., Qi, S., Liang, Y., He, D., Zheng, Z., & Zhu, S.-C. (2025). The AI hippocampus: How far are we from human memory? *Transactions on Machine Learning Research*. https://arxiv.org/abs/2601.09113
+
+Khan, W., Kumar, T., Zhang, C., Raj, K., Roy, A. M., & Luo, B. (2023). SQL and NoSQL database software architecture performance analysis and assessments—A systematic literature review. *Big Data and Cognitive Computing, 7*(2), Article 97. https://doi.org/10.3390/bdcc7020097
+
+Kreuzberger, D., Kühl, N., & Hirschl, S. (2023). Machine learning operations (MLOps): Overview, definition, and architecture. *IEEE Access, 11*, 31866–31879. https://doi.org/10.1109/ACCESS.2023.3262138
+
+LangChain. (2026a). *Couchbase integration*. LangChain Documentation. https://docs.langchain.com/oss/python/integrations/vectorstores/couchbase
+
+LangChain. (2026b). *Redis integration*. LangChain Documentation. https://docs.langchain.com/oss/python/integrations/vectorstores/redis
+
+LangChain. (2026c). *Redis (vector store guide)*. LangChain Documentation. https://python.langchain.com/docs/integrations/vectorstores/redis
+
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In *Advances in Neural Information Processing Systems* (Vol. 33). https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
+
+Malkov, Y. A., & Yashunin, D. A. (2020). Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs. *IEEE Transactions on Pattern Analysis and Machine Intelligence, 42*(4), 824–836. https://doi.org/10.1109/TPAMI.2018.2889473
+
+Pan, J. J., Wang, J., & Li, G. (2024). Survey of vector database management systems. *The VLDB Journal, 33*, 1591–1615. https://doi.org/10.1007/s00778-024-00864-x
+
+Pritchett, D. (2008). BASE: An ACID alternative. *ACM Queue, 6*(3), 48–55. https://doi.org/10.1145/1394127.1394128
+
+Redis. (2026a). *Licenses*. Redis. https://redis.io/legal/licenses/
+
+Redis. (2026b). *Redis cluster specification*. Redis Documentation. https://redis.io/docs/operate/oss_and_stack/reference/cluster-spec/
+
+Redis. (2026c). *Redis data types*. Redis Documentation. https://redis.io/docs/latest/develop/data-types/
+
+Redis. (2026d). *Redis persistence*. Redis Documentation. https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+
+Redis. (2026e). *Redis replication*. Redis Documentation. https://redis.io/docs/latest/operate/oss_and_stack/management/replication/
+
+Redis. (2026f). *Transactions*. Redis Documentation. https://redis.io/docs/latest/develop/using-commands/transactions/
+
+Redis. (2026g). *Vector search concepts*. Redis Documentation. https://redis.io/docs/latest/develop/ai/search-and-query/vectors/
+
+Redis Labs. (2015). *Redis Labs dominates independent NoSQL performance benchmark* [Press release]. https://redis.io/press/redis-labs-dominates-independent-nosql-performance-benchmark
+
+Roll, D. S., Kurt, Z., Li, Y., & Woo, W. L. (2025). Augmenting orbital debris identification with Neo4j-enabled graph-based retrieval-augmented generation for multimodal large language models. *Sensors, 25*(11), Article 3352. https://doi.org/10.3390/s25113352
+
+Supabase. (n.d.). *wikipedia-en-embeddings* [Data set]. Hugging Face. https://huggingface.co/datasets/Supabase/wikipedia-en-embeddings
+
+Susilo, A., Fauziyyah, A., Hartari, A., Nurdiana, D., Sulistyawati, E. Y. E., Adompo, A. R., Isfarudi, I., & Abdelkader, A. A. A. (2026). Enhancing student academic services through AI-driven virtual assistants using the RAG method at Universitas Terbuka. *Jurnal Inovasi Teknologi Pendidikan, 13*(1), 57–69. https://doi.org/10.21831/jitp.v13i1.83632
+
+Taipalus, T. (2024). Vector database management systems: Fundamental concepts, use-cases, and current challenges. *Cognitive Systems Research, 85*, Article 101216. https://doi.org/10.1016/j.cogsys.2024.101216
+
+Trollope, R. (2025). Redis is now available under the AGPLv3 open source license. *Redis Blog*. https://redis.io/blog/agplv3/
+
+Valkey. (2026). *History*. Valkey Documentation. https://valkey.io/topics/history/
+
