@@ -15,7 +15,7 @@
 - Metode: permutasi acak (numpy default_rng, seed 42) atas 224.482 baris
 - Korpus: 100.000 dokumen; Query uji: 1.000 vektor terpisah (tidak ada di korpus)
 - Kolom turunan (dibuat sendiri dari teks): title, text_length, length_bucket
-- Bucket panjang teks: short < 295, medium < 686, long >= 686 (sekitar sepertiga data tiap bucket)
+- Bucket panjang teks: short < 295, medium < 686, long >= 686 (jumlah di sampel 100k: short 31.878, medium 32.117, long 36.005; sekitar 32/32/36%, bukan tepat sepertiga)
 - Statistik panjang teks: median 446, rata-rata 954, p95 3.294 karakter
 - Skrip: scripts/00_inspect_dataset.py, scripts/01_prepare_dataset.py; metadata: docs/dataset_meta.json
 - Unduhan: curl dengan fitur lanjut (-C -) karena koneksi sering putus (error 10054)
@@ -41,6 +41,7 @@
 - EF_RUNTIME diuji: 50, 100, 200
 - Indeks dibangun sinkron saat insert (waktu insert = waktu insert + indeks)
 - Persistensi: AOF everysec
+- Persistensi: AOF appendfsync everysec aktif; aturan snapshot RDB bawaan juga aktif (save 3600 1 300 100 60 10000), jadi BGSAVE mungkin terjadi saat insert massal (tidak diukur)
 - Baca: HGETALL; filter: @text_length:[batas +inf] LIMIT 100; agregasi: group by length_bucket
 
 ## Parameter Couchbase
