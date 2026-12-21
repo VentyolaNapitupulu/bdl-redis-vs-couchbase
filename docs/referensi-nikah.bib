@@ -1,6 +1,57 @@
 % Daftar pustaka BibTeX terverifikasi — Kelompok 9 (12S3102 Basis Data Lanjut)
-% Disusun oleh Nikah Suchia Panjaitan (12S24041)
-% Cakupan: Couchbase, penyimpanan Magma & SQL++, NoSQL, Vector Database, MLOps/Feature Store, dan RAG/GraphRAG.
+% Anggota: Nikah Suchia Panjaitan (12S24041) & Ventyola Rohani Napitupulu (12S24042)
+% Dosen Pengampu: Humasak Tommy Argo Simanjuntak, ST, M.ISD
+% Lingkungan Pengujian: Python 3.13.5, redis-py 8.2.1, couchbase SDK 4.7.1
+
+@book{silberschatz2020database,
+  author    = {Silberschatz, Abraham and Korth, Henry F. and Sudarshan, S.},
+  title     = {Database System Concepts},
+  edition   = {7th},
+  year      = {2020},
+  publisher = {McGraw-Hill},
+  isbn      = {978-0-07-802215-9}
+}
+
+@book{sadalage2012nosql,
+  author    = {Sadalage, Pramod J. and Fowler, Martin},
+  title     = {{NoSQL} Distilled: A Brief Guide to the Emerging World of Polyglot Persistence},
+  year      = {2012},
+  publisher = {Addison-Wesley Professional},
+  isbn      = {978-0-321-82662-6}
+}
+
+@article{pritchett2008base,
+  author  = {Pritchett, Dan},
+  title   = {{BASE}: An {ACID} Alternative},
+  journal = {ACM Queue},
+  year    = {2008},
+  volume  = {6},
+  number  = {3},
+  pages   = {48--55},
+  doi     = {10.1145/1394127.1394128}
+}
+
+@article{gilbert2002brewer,
+  author  = {Gilbert, Seth and Lynch, Nancy},
+  title   = {Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services},
+  journal = {ACM SIGACT News},
+  year    = {2002},
+  volume  = {33},
+  number  = {2},
+  pages   = {51--59},
+  doi     = {10.1145/564585.564601}
+}
+
+@article{brewer2012cap,
+  author  = {Brewer, Eric},
+  title   = {{CAP} Twelve Years Later: How the ``Rules'' Have Changed},
+  journal = {Computer},
+  year    = {2012},
+  volume  = {45},
+  number  = {2},
+  pages   = {23--29},
+  doi     = {10.1109/MC.2012.37}
+}
 
 @article{pan2024survey,
   author  = {Pan, James Jie and Wang, Jianguo and Li, Guoliang},
@@ -24,7 +75,7 @@
 
 @article{carvalho2023performance,
   author  = {Carvalho, Ivo and S{\'a}, Filipe and Bernardino, Jorge},
-  title   = {Performance Evaluation of NoSQL Document Databases: Couchbase, CouchDB, and MongoDB},
+  title   = {Performance Evaluation of {NoSQL} Document Databases: Couchbase, CouchDB, and MongoDB},
   journal = {Algorithms},
   year    = {2023},
   volume  = {16},
@@ -35,8 +86,8 @@
 
 @article{bodra2025comparative,
   author  = {Bodra, Dinesh and Khairnar, Sagar},
-  title   = {Comparative Performance Analysis of Modern NoSQL Data Technologies: Redis, Aerospike, and Dragonfly},
-  journal = {Journal of Research and Innovation in Technology},
+  title   = {Comparative Performance Analysis of Modern {NoSQL} Data Technologies: Redis, Aerospike, and Dragonfly},
+  journal = {Journal of Research, Innovation and Technologies},
   year    = {2025},
   volume  = {4},
   number  = {2},
@@ -119,17 +170,6 @@
   doi       = {10.1145/1807128.1807152}
 }
 
-@article{brewer2012cap,
-  author  = {Brewer, Eric},
-  title   = {{CAP} Twelve Years Later: How the ``Rules'' Have Changed},
-  journal = {Computer},
-  year    = {2012},
-  volume  = {45},
-  number  = {2},
-  pages   = {23--29},
-  doi     = {10.1109/MC.2012.37}
-}
-
 @article{nunes2025featurestores,
   author  = {Nunes, Carlos and Ashofteh, Afshin},
   title   = {The Feature Stores in Streamlining {MLOps} Workflows},
@@ -170,6 +210,16 @@
   url       = {https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html}
 }
 
+@article{wang2025kgrag,
+  author  = {Wang, Sili and Yang, Heng and Liu, Wei},
+  title   = {Research on the Construction and Application of Retrieval Enhanced Generation ({RAG}) Model Based on Knowledge Graph},
+  journal = {Scientific Reports},
+  year    = {2025},
+  volume  = {15},
+  pages   = {40425},
+  doi     = {10.1038/s41598-025-21222-z}
+}
+
 @misc{edge2024graphrag,
   author = {Edge, Darren and Trinh, Ha and Cheng, Newman and Bradley, Joshua and Chao, Alex and Mody, Apurva and Truitt, Steven and Larson, Jonathan},
   title  = {From Local to Global: A Graph {RAG} Approach to Query-Focused Summarization},
@@ -183,7 +233,7 @@
   author  = {{Couchbase, Inc.}},
   title   = {What's New in Couchbase Server 8.0},
   year    = {2025},
-  url     = {https://docs.couchbase.com/server/current/introduction/whats-new.md},
+  url     = {https://docs.couchbase.com/server/current/introduction/whats-new.html},
   urldate = {2026-12-21}
 }
 
@@ -191,7 +241,7 @@
   author  = {{Couchbase, Inc.}},
   title   = {Distributed {ACID} Transactions — Couchbase Server Documentation},
   year    = {2025},
-  url     = {https://docs.couchbase.com/server/current/learn/data/transactions.html},
+  url     = {https://docs.couchbase.com/server/8.0/learn/data/transactions.html},
   urldate = {2026-12-21}
 }
 

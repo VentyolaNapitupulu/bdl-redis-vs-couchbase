@@ -5,12 +5,14 @@ Masukan : results/{redis,couchbase}_full_run*.json
 Keluaran: results/summary.csv, results/summary.md, results/figures/*.png
 Jalankan dari folder utama proyek:  python scripts\\04_summarize.py
 """
+from collections.abc import Callable
 import glob
 import json
 import math
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 
@@ -31,9 +33,9 @@ MB = 1024 ** 2
 STD_EPS = 1e-12
 
 
-def flatten(d, prefix=""):
+def flatten(d: dict[str, Any], prefix: str = "") -> dict[str, float]:
     """Ratakan JSON bersarang menjadi {'knn.ef_50.p95_ms': angka, ...}."""
-    out = {}
+    out: dict[str, float] = {}
     for k, v in d.items():
         key = f"{prefix}{k}"
         if isinstance(v, dict):
@@ -43,17 +45,24 @@ def flatten(d, prefix=""):
     return out
 
 
-def load_runs(db):
+def load_runs(db: str) -> list[dict[str, float]]:
     """Muat dan ratakan seluruh file JSON pengulangan untuk satu database."""
     files = sorted(glob.glob(str(RES / f"{db}_full_run*.json")))
-    runs = []
+    runs: list[dict[str, float]] = []
     for f in files:
-        with open(f, encoding="utf-8") as fh:
-            runs.append(flatten(json.load(fh)))
+        try:
+            with open(f, encoding="utf-8") as fh:
+                payload = json.load(fh)
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Gagal membaca file input '{f}': {exc}") from exc
+        if not isinstance(payload, dict):
+            raise ValueError(
+                f"Format JSON tidak valid di '{f}': objek JSON diharapkan.")
+        runs.append(flatten(payload))
     return runs
 
 
-def fmt_num(val, sig=4):
+def fmt_num(val: float, sig: int = 4) -> str:
     """Format angka agar mudah dibaca tanpa notasi ilmiah."""
     if np.isnan(val):
         return "-"
@@ -73,7 +82,7 @@ def fmt_num(val, sig=4):
     return f"{rounded:.{decimals}f}".rstrip("0").rstrip(".")
 
 
-def fmt_mean_std(mean, std, scale=1.0):
+def fmt_mean_std(mean: float, std: float, scale: float = 1.0) -> str:
     """Format pasangan 'mean ± std' dengan batas nol untuk std < 1e-12."""
     if np.isnan(mean):
         return "-"
@@ -81,7 +90,7 @@ def fmt_mean_std(mean, std, scale=1.0):
     return f"{fmt_num(mean * scale, 4)} ± {fmt_num(s_val, 3)}"
 
 
-def style_ax(ax):
+def style_ax(ax: plt.Axes) -> None:
     """Terapkan gaya visual yang konsisten pada sumbu grafik."""
     ax.spines[["top", "right"]].set_visible(False)
     ax.spines[["left", "bottom"]].set_color("#c2c2c2")
@@ -90,8 +99,16 @@ def style_ax(ax):
     ax.tick_params(colors="#666666")
 
 
-def plot_grouped_bars(ax, labels, metric_keys, get_fn, present, ylabel, title,
-                      scale=1.0):
+def plot_grouped_bars(
+    ax: plt.Axes,
+    labels: list[str],
+    metric_keys: list[str],
+    get_fn: Callable[[str, str], tuple[float, float]],
+    present: list[str],
+    ylabel: str,
+    title: str,
+    scale: float = 1.0,
+) -> None:
     """Gambar grafik batang berkelompok (mean ± std) beserta label angka."""
     w = 0.35
     x = np.arange(len(metric_keys))
@@ -122,8 +139,12 @@ def plot_grouped_bars(ax, labels, metric_keys, get_fn, present, ylabel, title,
     style_ax(ax)
 
 
-def build_summary_md(summary, present, get_fn):
-    """Bangun isi tabel ringkasan lengkap dan tabel memori/disk dalam MB."""
+def build_summary_md(
+    summary: pd.DataFrame,
+    present: list[str],
+    get_fn: Callable[[str, str], tuple[float, float]],
+) -> str:
+    """Bangun tabel Markdown ringkasan metrik dan bagian memori/disk (MB)."""
     lines = ["| Metrik | " + " | ".join(f"{d} (mean ± std)" for d in present)
              + " |", "|---|" + "---|" * len(present)]
     for metrik in sorted(summary.metrik.unique()):
@@ -172,10 +193,17 @@ def build_summary_md(summary, present, get_fn):
     return "\n".join(lines) + "\n"
 
 
-def main():
-    rows = []
+def main() -> None:
+    """Agregasikan JSON benchmark menjadi summary.csv, summary.md, dan grafik."""
+    if not RES.exists():
+        sys.exit(f"Direktori hasil tidak ditemukan: {RES}")
+
+    rows: list[dict[str, Any]] = []
     for db in DBS:
-        runs = load_runs(db)
+        try:
+            runs = load_runs(db)
+        except (RuntimeError, ValueError) as exc:
+            sys.exit(str(exc))
         if not runs:
             continue
         df = pd.DataFrame(runs)
@@ -183,6 +211,10 @@ def main():
             if col in ("run", "n"):
                 continue
             s = df[col].dropna()
+            if s.empty:
+                continue
+            # Hitung rata-rata dan simpangan baku sampel (ddof=1, pembagi N-1)
+            # untuk merepresentasikan variasi antar pengulangan benchmark (N=3).
             rows.append({
                 "database": db, "metrik": col, "runs": int(len(s)),
                 "mean": float(s.mean()),
@@ -194,7 +226,8 @@ def main():
 
     present = [d for d in DBS if d in set(summary.database)]
 
-    def get(db, metrik):
+    def get(db: str, metrik: str) -> tuple[float, float]:
+        """Ambil pasangan (mean, std) untuk satu database dan metrik."""
         r = summary[(summary.database == db) & (summary.metrik == metrik)]
         if r.empty:
             return np.nan, np.nan
@@ -217,7 +250,8 @@ def main():
         plt.close(fig)
 
     # ---- grafik 2: recall@10 lawan latensi p95 pencarian vektor ----
-    def order(name):
+    def order(name: str) -> int:
+        """Ekstrak nilai parameter numerik (ef / nprobes) untuk pengurutan."""
         m = re.search(r"(\d+)$", name)
         return int(m.group(1)) if m else 0
 

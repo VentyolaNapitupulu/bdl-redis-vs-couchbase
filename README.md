@@ -37,11 +37,12 @@ bdl-redis-vs-couchbase/
 │   ├── contoh_hasil_redis.json       # Contoh struktur JSON hasil Redis
 │   ├── penggunaan-ai-nikah.md        # Log transparansi AI (Nikah)
 │   ├── penggunaan-ai-ventyola.md     # Log transparansi AI (Ventyola)
-│   ├── referensi.md                  # Daftar referensi awal (IEEE)
+│   ├── referensi.md                  # Daftar referensi laporan & paper
 │   ├── profil-couchbase.md           # Profil Couchbase 8.0.0 (Dimensi 1–7)
 │   ├── kebutuhan-ai.md               # Pemetaan 5 kebutuhan beban kerja AI
 │   ├── studi-kasus-rag.md            # Rancangan hibrida RAG Chatbot Layanan Akademik IT Del
 │   └── referensi-nikah.bib           # Daftar pustaka BibTeX terverifikasi
+├── requirements.txt                  # Daftar versi paket Python proyek
 └── README.md
 ```
 
@@ -54,7 +55,7 @@ bdl-redis-vs-couchbase/
 | Batas Sumber Daya Kontainer | `cpus: 2`, `mem_limit: 3g`, `memswap_limit: 3g` per kontainer (dijalankan bergantian satu per satu) |
 | Redis | `redis:8.2.5` (`--appendonly yes --appendfsync everysec`, HASH + indeks `idx:wiki`, HNSW `FLOAT32`, `DIM=384`, `COSINE`, `M=16`, `EF_CONSTRUCTION=200`) |
 | Couchbase | `couchbase/server:enterprise-8.0.0` (build 3777; layanan Data, Query, Index, Search; kuota Data 1024 MB, Index 512 MB, Search 512 MB; bucket `wiki` Magma 128 vBucket, 1 GiB RAM, replika 0; Hyperscale Vector Index `IVF,SQ8`, 384 dim, `COSINE`) |
-| Lingkungan Python | Python 3.13.5, `redis-py` 8.2.1, `couchbase` SDK 4.7.1 |
+| Lingkungan Python | Python 3.13.5, `redis-py` 8.2.1 (`redis==8.2.1`), `couchbase` SDK 4.7.1 (`couchbase==4.7.1`), `numpy` 2.5.5, `pandas` 3.1.2, `matplotlib` 3.11.2 |
 
 ## Dataset
 
@@ -63,7 +64,7 @@ bdl-redis-vs-couchbase/
 
 ## Langkah Reproduksi Lengkap
 
-Seluruh skrip dijalankan dari direktori utama repositori dengan virtual environment `.venv` yang telah terpasang paket dependensi (`numpy`, `pandas`, `matplotlib`, `redis`, `couchbase`).
+Seluruh skrip dijalankan dari direktori utama repositori dengan virtual environment `.venv` (`Python 3.13.5`, `redis-py 8.2.1`, `couchbase SDK 4.7.1`, `numpy`, `pandas`, `matplotlib`).
 
 ### 1. Siapkan Dataset
 Unduh berkas `wiki_minilm.ndjson.gz` ke folder `data/` (misalnya dengan `curl -L -C - -o data/wiki_minilm.ndjson.gz https://huggingface.co/datasets/Supabase/wikipedia-en-embeddings/resolve/main/wiki_minilm.ndjson.gz`), lalu ekstrak korpus dan kueri uji:
